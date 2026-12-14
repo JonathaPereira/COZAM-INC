@@ -454,3 +454,74 @@ export interface ContractItemMovement {
   actor_name?: string | null;
   created_at: string;
 }
+
+export type ControlDeliveryStatus = 'PENDENTE' | 'PARCIAL' | 'ENTREGUE' | 'CANCELADO';
+
+export type ControlProcessSituation =
+  | 'AGUARDANDO_ATESTO'
+  | 'ATESTADO_E_ASSINADO'
+  | 'SOMENTE_ATESTADO'
+  | 'FALTA_ATESTO_OU_ASSINATURA'
+  | 'NAO_DESCEU_FINANCEIRO'
+  | 'CANCELADO_DEVOLVIDO';
+
+export type ControlActionStatus = 'ENTREGUE' | 'COBRAR' | 'NO_PRAZO' | 'CANCELADO';
+
+export interface ControlSheetRow {
+  id: string;
+  of_number: string;
+  order_sequence: number;
+  order_year: number;
+  issue_date: string;
+  delivery_deadline_date: string | null;
+  computed_deadline_date: string | null;
+  delivery_deadline_text: string | null;
+  municipality: string | null;
+  supplier_id: string;
+  supplier_name: string;
+  process_id: string;
+  process_number: string;
+  process_status: ProcessStatus;
+  contract_id: string | null;
+  contract_number: string | null;
+  procurement_bidding_number: string | null;
+  total_value: number | null;
+  invoices_count: number;
+  invoices_total: number;
+  paid_total: number;
+  remaining_value: number | null;
+  invoice_numbers: string | null;
+  latest_invoice_date: string | null;
+  items_count: number;
+  items_total_qty: number;
+  items_delivered_qty: number;
+  items_remaining_qty: number;
+  order_status: SupplyOrderStatus;
+  delivery_status: ControlDeliveryStatus;
+  process_situation: ControlProcessSituation;
+  remaining_quantity_note: string | null;
+  protocol_conference: string | null;
+  control_notes: string | null;
+  authorized_by: string | null;
+  empenho_number: string | null;
+  action_status: ControlActionStatus;
+  days_until_deadline: number | null;
+}
+
+export interface ControlSheetSummary {
+  total_orders: number;
+  to_charge_count: number;
+  partial_count: number;
+  delivered_count: number;
+  cancelled_count: number;
+  total_value: number;
+  invoiced_value: number;
+  remaining_value: number;
+}
+
+export interface ControlSheetResponse {
+  rows: ControlSheetRow[];
+  summary: ControlSheetSummary;
+  years: number[];
+}
+

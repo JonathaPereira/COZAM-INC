@@ -444,3 +444,31 @@ export function buildSupplyOrderFilename(
   const baseName = [ofPart, companyPart, valuePart].filter(Boolean).join(' - ') || 'Ordem_de_Fornecimento';
   return `${baseName}.${ext}`;
 }
+
+export const CONTROL_DELIVERY_STATUSES = ['PENDENTE', 'PARCIAL', 'ENTREGUE', 'CANCELADO'] as const;
+
+export const CONTROL_DELIVERY_LABELS: Record<(typeof CONTROL_DELIVERY_STATUSES)[number], string> = {
+  PENDENTE: 'Pendente',
+  PARCIAL: 'Parcial',
+  ENTREGUE: 'Entregue',
+  CANCELADO: 'Cancelado',
+};
+
+export const CONTROL_PROCESS_SITUATIONS = [
+  'ATESTADO_E_ASSINADO',
+  'SOMENTE_ATESTADO',
+  'FALTA_ATESTO_OU_ASSINATURA',
+  'NAO_DESCEU_FINANCEIRO',
+  'AGUARDANDO_ATESTO',
+  'CANCELADO_DEVOLVIDO',
+] as const;
+
+export const CONTROL_PROCESS_SITUATION_LABELS: Record<(typeof CONTROL_PROCESS_SITUATIONS)[number], string> = {
+  ATESTADO_E_ASSINADO: 'Atestado e Assinado',
+  SOMENTE_ATESTADO: 'Somente Atestado',
+  FALTA_ATESTO_OU_ASSINATURA: 'Falta Atesto ou Assinatura',
+  NAO_DESCEU_FINANCEIRO: 'Ordem Não Desceu ao Financeiro',
+  AGUARDANDO_ATESTO: 'Em Andamento / Aguardando',
+  CANCELADO_DEVOLVIDO: 'Processo Cancelado / Devolvido',
+};
+

@@ -301,7 +301,7 @@ export function ImportarContratoModal({ isOpen, onClose }: ImportarContratoModal
                   className={`border-2 border-dashed rounded-2xl p-10 text-center cursor-pointer transition-all ${
                     isDragging
                       ? 'border-indigo-500 bg-indigo-50/80 dark:bg-indigo-950/50 scale-[1.01]'
-                      : 'border-slate-300 dark:border-slate-600 hover:border-indigo-500 bg-slate-50 dark:bg-slate-900/50 hover:bg-indigo-50/30'
+                      : 'border-slate-300 dark:border-slate-600 hover:border-indigo-500 bg-slate-50 dark:bg-slate-900/50 hover:bg-indigo-50/30 dark:hover:bg-indigo-950/40'
                   }`}
                 >
                   <div className="p-3 bg-white dark:bg-slate-800 rounded-full w-14 h-14 mx-auto mb-3 shadow-xs flex items-center justify-center text-indigo-600 dark:text-indigo-400">
@@ -602,7 +602,7 @@ export function ImportarContratoModal({ isOpen, onClose }: ImportarContratoModal
                       </tr>
                     ) : (
                       (extractedData.items || []).map((item: any, idx: number) => (
-                        <tr key={idx} className={`hover:bg-slate-50 dark:hover:bg-slate-750 transition-colors ${item.has_divergence ? 'bg-amber-50/60 dark:bg-amber-950/20' : ''}`}>
+                        <tr key={idx} className={`hover:bg-slate-50 dark:hover:bg-slate-700/60 transition-colors ${item.has_divergence ? 'bg-amber-50/60 dark:bg-amber-950/20' : ''}`}>
                           <td className="p-2 align-top">
                             <input
                               type="text"

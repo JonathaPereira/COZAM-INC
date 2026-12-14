@@ -110,26 +110,26 @@ export function ProcessosList() {
                         ? p.supplier_names.join(', ')
                         : '—'}
                     </td>
-                    <td className="py-3 px-4 text-center font-semibold text-slate-700">
+                    <td className="py-3 px-4 text-center font-semibold text-slate-700 dark:text-slate-200">
                       {p.supply_orders_count}
                     </td>
-                    <td className="py-3 px-4 text-center font-semibold text-slate-700">
+                    <td className="py-3 px-4 text-center font-semibold text-slate-700 dark:text-slate-200">
                       {p.invoices_count}
                     </td>
-                    <td className="py-3 px-4 text-right font-medium text-slate-800 tabular-nums">
+                    <td className="py-3 px-4 text-right font-medium text-slate-800 dark:text-slate-100 tabular-nums">
                       {formatBRL(p.invoices_total)}
                     </td>
-                    <td className="py-3 px-4 text-right font-bold text-emerald-700 tabular-nums">
+                    <td className="py-3 px-4 text-right font-bold text-emerald-700 dark:text-emerald-400 tabular-nums">
                       {formatBRL(p.paid_total)}
                     </td>
                     <td className="py-3 px-4 text-center">
                       <span
                         className={`inline-flex px-2 py-0.5 rounded text-2xs font-semibold ${
                           p.status === 'CONCLUIDO'
-                            ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                            ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800'
                             : p.status === 'CANCELADO'
-                            ? 'bg-rose-50 text-rose-700 border border-rose-200'
-                            : 'bg-slate-100 text-slate-700 border border-slate-200'
+                            ? 'bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800'
+                            : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700'
                         }`}
                       >
                         {PROCESS_STATUS_LABELS[p.status]}

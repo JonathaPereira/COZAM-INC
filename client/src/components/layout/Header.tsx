@@ -60,7 +60,7 @@ export function Header({ onOpenMobile }: { onOpenMobile?: () => void }) {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Pesquisar nº de NF, processo ou fornecedor..."
-            className="w-full bg-slate-100/70 hover:bg-slate-100 focus:bg-white dark:bg-slate-800/80 dark:hover:bg-slate-800 dark:focus:bg-slate-850 text-xs text-slate-800 dark:text-slate-100 pl-9 pr-3 py-2 rounded-lg border border-transparent focus:border-emerald-600 dark:focus:border-emerald-500 focus:outline-none transition-all placeholder:text-slate-400 dark:placeholder:text-slate-500"
+            className="w-full bg-slate-100/70 hover:bg-slate-100 focus:bg-white dark:bg-slate-800/80 dark:hover:bg-slate-800 dark:focus:bg-slate-800 text-xs text-slate-800 dark:text-slate-100 pl-9 pr-3 py-2 rounded-lg border border-transparent focus:border-emerald-600 dark:focus:border-emerald-500 focus:outline-none transition-all placeholder:text-slate-400 dark:placeholder:text-slate-500"
           />
         </form>
       </div>

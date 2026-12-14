@@ -370,7 +370,7 @@ export function PerfilPage() {
 export function NotFound() {
   return (
     <div className="min-h-[60vh] flex flex-col items-center justify-center text-center p-6">
-      <h2 className="text-4xl font-extrabold text-slate-900 tracking-tight font-heading">404</h2>
+      <h2 className="text-4xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight font-heading">404</h2>
       <p className="text-base font-semibold text-slate-700 mt-2">Página não encontrada</p>
       <p className="text-xs text-slate-500 mt-1 max-w-sm">
         O endereço solicitado não existe ou você não possui autorização para visualizá-lo.

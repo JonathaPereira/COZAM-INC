@@ -28,6 +28,7 @@ import { NotaFiscalDetail } from './pages/notas/NotaFiscalDetail.js';
 import { PainelPagamentos, HistoricoPagamentos } from './pages/pagamentos/PainelPagamentos.js';
 import { PendenciasHistoricas } from './pages/pendencias/PendenciasHistoricas.js';
 import { RelatoriosPage } from './pages/relatorios/RelatoriosPage.js';
+import { PlanilhaControlePage } from './pages/planilha/PlanilhaControlePage.js';
 import { AuditoriaPage } from './pages/auditoria/AuditoriaPage.js';
 import { UsuariosPage } from './pages/usuarios/UsuariosPage.js';
 import { FornecedoresPage } from './pages/fornecedores/FornecedoresPage.js';
@@ -168,6 +169,15 @@ export function App() {
                 element={
                   <RequirePermission permission="processes.view">
                     <OrdemDetail />
+                  </RequirePermission>
+                }
+              />
+
+              <Route
+                path="planilha"
+                element={
+                  <RequirePermission permission="processes.view">
+                    <PlanilhaControlePage />
                   </RequirePermission>
                 }
               />

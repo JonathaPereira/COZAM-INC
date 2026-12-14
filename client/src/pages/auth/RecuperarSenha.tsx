@@ -275,7 +275,7 @@ export function RecuperarSenha() {
             </form>
 
             {statusResult !== undefined && (
-              <div className="mt-5 p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-850">
+              <div className="mt-5 p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800">
                 {statusResult ? (
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">

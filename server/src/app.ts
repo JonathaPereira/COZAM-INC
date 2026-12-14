@@ -23,6 +23,7 @@ import { passwordResetsRouter } from './routes/password-resets.js';
 import { destinationsRouter } from './routes/destinations.js';
 import { procurementRouter } from './routes/procurement-processes.js';
 import { contractsRouter } from './routes/contracts.js';
+import { controlSheetRouter } from './routes/control-sheet.js';
 
 export function createApp(): Express {
   const app = express();
@@ -90,6 +91,7 @@ export function createApp(): Express {
   app.use('/api', destinationsRouter);
   app.use('/api', procurementRouter);
   app.use('/api', contractsRouter);
+  app.use('/api', controlSheetRouter);
 
   // Tratamento de erros da API
   app.use('/api', errorHandler);

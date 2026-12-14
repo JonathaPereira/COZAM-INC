@@ -54,10 +54,10 @@ export function ProcessoDetail() {
           </Link>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-2xl font-bold text-slate-900 tracking-tight font-heading">
+              <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100 tracking-tight font-heading">
                 Processo nº {process.process_number}
               </h1>
-              <span className="text-xs px-2 py-0.5 rounded font-semibold bg-slate-100 text-slate-700 border border-slate-200">
+              <span className="text-xs px-2 py-0.5 rounded font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">
                 {PROCESS_STATUS_LABELS[process.status]}
               </span>
             </div>

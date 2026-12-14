@@ -201,7 +201,7 @@ export function NovoContratoModal({ isOpen, onClose, initialData, onOpenImportPd
                   onClose();
                   onOpenImportPdf();
                 }}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-indigo-50 dark:bg-indigo-950/50 hover:bg-indigo-100 text-indigo-700 dark:text-indigo-300 rounded-lg text-xs font-bold border border-indigo-200 dark:border-indigo-800 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-indigo-50 dark:bg-indigo-950/50 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 rounded-lg text-xs font-bold border border-indigo-200 dark:border-indigo-800 transition-colors cursor-pointer"
               >
                 <FileText className="w-3.5 h-3.5 text-indigo-600" />
                 Preencher via PDF
@@ -523,7 +523,7 @@ export function NovoContratoModal({ isOpen, onClose, initialData, onOpenImportPd
                 </thead>
                 <tbody className="divide-y divide-slate-200 dark:divide-slate-700">
                   {items.map((item, idx) => (
-                    <tr key={idx} className="hover:bg-slate-50 dark:hover:bg-slate-750">
+                    <tr key={idx} className="hover:bg-slate-50 dark:hover:bg-slate-700/60">
                       <td className="p-2">
                         <input
                           type="text"

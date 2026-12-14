@@ -122,7 +122,7 @@ export function ContratoDetailPage() {
             {can('contracts.write') && (
               <button
                 onClick={() => setIsAditivoModalOpen(true)}
-                className="inline-flex items-center gap-2 px-3.5 py-2 bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 hover:bg-slate-50 text-slate-700 dark:text-slate-200 rounded-lg text-xs font-semibold transition-colors"
+                className="inline-flex items-center gap-2 px-3.5 py-2 bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 rounded-lg text-xs font-semibold transition-colors"
               >
                 <FilePlus2 className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
                 Novo Termo Aditivo
@@ -289,7 +289,7 @@ export function ContratoDetailPage() {
                       ? it.remaining_amount
                       : Math.round(Number(it.available_quantity || 0) * Number(it.unit_price || 0) * 100) / 100;
                   return (
-                    <tr key={it.id} className="hover:bg-slate-50 dark:hover:bg-slate-750 transition-colors">
+                    <tr key={it.id} className="hover:bg-slate-50 dark:hover:bg-slate-700/60 transition-colors">
                       <td className="px-5 py-3.5 font-mono text-xs text-center">{it.item_code}</td>
                       <td className="px-5 py-3.5">
                         <div className="font-medium text-slate-900 dark:text-white">{it.description}</div>
@@ -375,7 +375,7 @@ export function ContratoDetailPage() {
                     <tr
                       key={ofItem.id}
                       onClick={() => navigate(`/ordens/${ofItem.id}`)}
-                      className="hover:bg-slate-50 dark:hover:bg-slate-750 transition-colors cursor-pointer"
+                      className="hover:bg-slate-50 dark:hover:bg-slate-700/60 transition-colors cursor-pointer"
                     >
                       <td className="px-6 py-3.5 font-bold text-slate-900 dark:text-white">
                         {ofItem.of_number}

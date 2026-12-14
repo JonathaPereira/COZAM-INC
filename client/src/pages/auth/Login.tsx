@@ -64,7 +64,7 @@ export function Login() {
   };
 
   return (
-    <div className="min-h-screen w-full flex flex-col md:flex-row bg-white">
+    <div className="min-h-screen w-full flex flex-col md:flex-row bg-white dark:bg-slate-950">
       {/* Painel Institucional Esquerdo */}
       <div className="md:w-5/12 lg:w-1/2 bg-gradient-to-br from-emerald-900 via-emerald-800 to-green-950 p-8 md:p-12 lg:p-16 flex flex-col justify-between text-white relative overflow-hidden">
         {/* Elemento de iluminação suave de fundo */}

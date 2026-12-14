@@ -6,6 +6,7 @@ import {
   FilePlus2,
   FolderKanban,
   FileText,
+  FileSpreadsheet,
   Receipt,
   Wallet,
   History,
@@ -58,6 +59,7 @@ export function Sidebar({ onCloseMobile }: { onCloseMobile?: () => void }) {
       items: [
         { to: '/contratos', label: 'Contratos & Licitações', icon: <ScrollText className="w-4 h-4" />, perm: 'contracts.view' },
         { to: '/ordens', label: 'Ordens de Fornecimento', icon: <FileText className="w-4 h-4" />, perm: 'processes.view' },
+        { to: '/planilha', label: 'Planilha de Controle', icon: <FileSpreadsheet className="w-4 h-4" />, perm: 'processes.view' },
         { to: '/ordens/multiplo', label: 'Lançamento Múltiplo (Mix)', icon: <Layers className="w-4 h-4" />, perm: 'supply_orders.write' },
         { to: '/processos', label: 'Processos Adm.', icon: <FolderKanban className="w-4 h-4" />, perm: 'processes.view' },
         { to: '/notas', label: 'Notas Fiscais', icon: <Receipt className="w-4 h-4" />, perm: 'invoices.view_drafts' },

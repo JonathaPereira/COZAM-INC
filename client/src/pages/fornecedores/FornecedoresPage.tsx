@@ -88,7 +88,7 @@ export function FornecedoresPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900 tracking-tight font-heading">
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100 tracking-tight font-heading">
             Fornecedores Ativos do Consórcio
           </h1>
           <p className="text-xs text-slate-500 mt-0.5">
@@ -156,7 +156,7 @@ export function FornecedoresPage() {
               <button
                 type="button"
                 onClick={() => openEdit(s)}
-                className="text-xs font-semibold text-slate-600 hover:text-emerald-700 px-2 py-1 rounded hover:bg-slate-100 cursor-pointer"
+                className="text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-400 px-2 py-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
               >
                 Editar
               </button>

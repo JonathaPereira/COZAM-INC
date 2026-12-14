@@ -156,7 +156,7 @@ export function DestinatariosPage() {
               </thead>
               <tbody className="divide-y divide-slate-200 dark:divide-slate-700">
                 {destinations.map((dest) => (
-                  <tr key={dest.id} className="hover:bg-slate-50 dark:hover:bg-slate-750 transition-colors">
+                  <tr key={dest.id} className="hover:bg-slate-50 dark:hover:bg-slate-700/60 transition-colors">
                     <td className="px-6 py-4">
                       <div className="font-semibold text-slate-900 dark:text-white flex items-center gap-2">
                         <Building className="w-4 h-4 text-slate-400" />

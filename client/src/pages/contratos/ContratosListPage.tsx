@@ -233,7 +233,7 @@ export function ContratosListPage() {
             </div>
             <button
               onClick={() => setSupplierId('')}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 hover:bg-slate-50 text-slate-700 dark:text-slate-200 rounded-lg text-xs font-semibold transition-colors shrink-0 shadow-2xs"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-lg text-xs font-semibold transition-colors shrink-0 shadow-2xs"
             >
               <X className="w-3.5 h-3.5" /> Limpar Filtro de Fornecedor
             </button>
@@ -363,7 +363,7 @@ export function ContratosListPage() {
                       <tr
                         key={c.id}
                         onClick={() => navigate(`/contratos/${c.id}`)}
-                        className="hover:bg-slate-50 dark:hover:bg-slate-750 transition-colors cursor-pointer group"
+                        className="hover:bg-slate-50 dark:hover:bg-slate-700/60 transition-colors cursor-pointer group"
                       >
                         <td className="px-6 py-4">
                           <div className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5 group-hover:text-indigo-600 transition-colors">
@@ -460,7 +460,7 @@ export function ContratosListPage() {
                 </thead>
                 <tbody className="divide-y divide-slate-200 dark:divide-slate-700">
                   {procurements.map((p) => (
-                    <tr key={p.id} className="hover:bg-slate-50 dark:hover:bg-slate-750 transition-colors">
+                    <tr key={p.id} className="hover:bg-slate-50 dark:hover:bg-slate-700/60 transition-colors">
                       <td className="px-6 py-4">
                         <div className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
                           <Gavel className="w-4 h-4 text-indigo-600" />
@@ -606,7 +606,7 @@ export function ContratosListPage() {
                 <button
                   type="button"
                   onClick={() => setIsNovoProcessoModalOpen(false)}
-                  className="px-3 py-1.5 text-xs text-slate-600 hover:bg-slate-100 rounded"
+                  className="px-3 py-1.5 text-xs text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 rounded"
                 >
                   Cancelar
                 </button>

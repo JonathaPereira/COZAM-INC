@@ -558,7 +558,7 @@ export function UsuariosPage() {
                 Opção de Ativação de Senha
               </label>
               <div className="space-y-2">
-                <label className="flex items-center gap-2 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-850 cursor-pointer">
+                <label className="flex items-center gap-2 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 cursor-pointer">
                   <input
                     type="radio"
                     name="approveOption"
@@ -576,7 +576,7 @@ export function UsuariosPage() {
                   </div>
                 </label>
 
-                <label className="flex items-center gap-2 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-850 cursor-pointer">
+                <label className="flex items-center gap-2 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 cursor-pointer">
                   <input
                     type="radio"
                     name="approveOption"

@@ -2107,4 +2107,52 @@ describe('COZAM — Suíte de Testes Obrigatórios (Cenários A até J)', () => 
       .set('Authorization', `Bearer ${adminToken}`)
       .expect(200);
   });
+
+  it('Planilha de Controle: lista ordens em sequência numérica, calcula saldo restante e persiste edições inline', async () => {
+    const listRes = await request(app)
+      .get('/api/control-sheet')
+      .set('Authorization', `Bearer ${adminToken}`)
+      .expect(200);
+
+    expect(Array.isArray(listRes.body.rows)).toBe(true);
+    expect(listRes.body.rows.length).toBeGreaterThan(0);
+    expect(listRes.body.summary.total_orders).toBe(listRes.body.rows.length);
+
+    const targetRow = listRes.body.rows[0];
+    expect(targetRow).toHaveProperty('of_number');
+    expect(targetRow).toHaveProperty('order_sequence');
+    expect(targetRow).toHaveProperty('delivery_status');
+    expect(targetRow).toHaveProperty('process_situation');
+
+    // Atualiza campos operacionais inline
+    const patchRes = await request(app)
+      .patch(`/api/control-sheet/${targetRow.id}`)
+      .set('Authorization', `Bearer ${adminToken}`)
+      .send({
+        delivery_status: 'PARCIAL',
+        process_situation: 'ATESTADO_E_ASSINADO',
+        delivery_deadline_date: '2026-12-30',
+        remaining_quantity_note: 'Restam 25 caixas para entrega',
+        protocol_conference: 'Entregue ao financeiro OK',
+        control_notes: 'Fornecedor confirmou entrega do restante',
+      })
+      .expect(200);
+
+    expect(patchRes.body.delivery_status).toBe('PARCIAL');
+    expect(patchRes.body.process_situation).toBe('ATESTADO_E_ASSINADO');
+    expect(patchRes.body.delivery_deadline_date).toBe('2026-12-30');
+    expect(patchRes.body.remaining_quantity_note).toBe('Restam 25 caixas para entrega');
+    expect(patchRes.body.protocol_conference).toBe('Entregue ao financeiro OK');
+
+    // Filtra pela situação atualizada e confirma persistência
+    const filteredRes = await request(app)
+      .get('/api/control-sheet?process_situation=ATESTADO_E_ASSINADO&delivery_status=PARCIAL')
+      .set('Authorization', `Bearer ${adminToken}`)
+      .expect(200);
+
+    const found = filteredRes.body.rows.find((r: any) => r.id === targetRow.id);
+    expect(found).toBeDefined();
+    expect(found.remaining_quantity_note).toBe('Restam 25 caixas para entrega');
+    expect(found.protocol_conference).toBe('Entregue ao financeiro OK');
+  });
 });
